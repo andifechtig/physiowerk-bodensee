@@ -30,7 +30,7 @@ export default function Contact() {
         }
       />
 
-      <BookingSection />
+      <BookingSection showCancellationNotice />
 
       <section className="content-section">
         <div className="site-shell contact-page-grid">

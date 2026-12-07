@@ -165,6 +165,18 @@ describe("website quality contracts", () => {
     expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--brand\)/);
   });
 
+  it("shows the approved cancellation notice on the appointment page only", () => {
+    const bookingSection = readFileSync(join(sourceRoot, "components", "PageElements.tsx"), "utf8");
+    const contactPage = readFileSync(join(sourceRoot, "pages", "Contact.tsx"), "utf8");
+    const homePage = readFileSync(join(sourceRoot, "pages", "Home.tsx"), "utf8");
+    expect(bookingSection).toContain(
+      "24-Stunden-Absagefrist: Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Andernfalls wird eine Ausfallgebühr in Höhe des jeweiligen verschriebenen Heilmittels fällig. Bei Krankheit mit entsprechendem Nachweis.",
+    );
+    expect(contactPage).toContain("<BookingSection showCancellationNotice />");
+    expect(homePage).toContain("<BookingSection />");
+    expect(homePage).not.toContain("showCancellationNotice");
+  });
+
   it("keeps THEORG and WhatsApp integration exact and accessible", () => {
     const bookingSection = readFileSync(join(sourceRoot, "components", "PageElements.tsx"), "utf8");
     expect(BOOKING_CONFIG.isPlaceholder).toBe(false);
