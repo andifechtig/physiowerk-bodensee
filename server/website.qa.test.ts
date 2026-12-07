@@ -169,6 +169,7 @@ describe("website quality contracts", () => {
     const bookingSection = readFileSync(join(sourceRoot, "components", "PageElements.tsx"), "utf8");
     const contactPage = readFileSync(join(sourceRoot, "pages", "Contact.tsx"), "utf8");
     const homePage = readFileSync(join(sourceRoot, "pages", "Home.tsx"), "utf8");
+    expect(bookingSection).toContain("Wenn Du ein ärztliches Rezept hast, buche bitte möglichst alle sechs Termine direkt mit. Da wir häufig vier bis sechs Wochen im Voraus ausgebucht sind, können sonst größere Lücken zwischen den Terminen entstehen.");
     expect(bookingSection).toContain(
       "24-Stunden-Absagefrist: Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Andernfalls wird eine Ausfallgebühr in Höhe des jeweiligen verschriebenen Heilmittels fällig. Bei Krankheit mit entsprechendem Nachweis.",
     );

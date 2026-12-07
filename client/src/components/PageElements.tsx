@@ -120,6 +120,7 @@ export function ContactCta() {
 }
 
 const CANCELLATION_NOTICE = "24-Stunden-Absagefrist: Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Andernfalls wird eine Ausfallgebühr in Höhe des jeweiligen verschriebenen Heilmittels fällig. Bei Krankheit mit entsprechendem Nachweis.";
+const PRESCRIPTION_BOOKING_NOTICE = "Wenn Du ein ärztliches Rezept hast, buche bitte möglichst alle sechs Termine direkt mit. Da wir häufig vier bis sechs Wochen im Voraus ausgebucht sind, können sonst größere Lücken zwischen den Terminen entstehen.";
 
 export function BookingSection({ showCancellationNotice = false }: { showCancellationNotice?: boolean }) {
   return (
@@ -131,6 +132,7 @@ export function BookingSection({ showCancellationNotice = false }: { showCancell
           <p className="booking-section-intro">
             Willkommen in unserem Online-Reservierungssystem. Wähle direkt eine verfügbare Therapieleistung und reserviere Deinen Termin.
           </p>
+          <p className="booking-prescription-notice">{PRESCRIPTION_BOOKING_NOTICE}</p>
           {showCancellationNotice ? (
             <p className="booking-cancellation-notice">{CANCELLATION_NOTICE}</p>
           ) : null}
